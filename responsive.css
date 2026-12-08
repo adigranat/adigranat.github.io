@@ -244,3 +244,94 @@
 main#main {
   scroll-margin-block-start: 6rem;
 }
+
+/* Keep the first content section visually connected to its introduction. */
+.topic-hero + .section {
+  padding-block-start: clamp(28px, 5vw, 64px);
+}
+
+.contact-idea-two-intro h1 {
+  margin: 0;
+  color: var(--navy-deep);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.15;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.contact-idea-two-actions h2,
+.contact-idea-two-map h2 {
+  color: var(--sage-dark);
+}
+
+.contact-idea-two-action b {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.contact-idea-two-action.whatsapp .contact-idea-two-icon::before {
+  content: "";
+  width: 1rem;
+  height: .75rem;
+  border: 2px solid currentColor;
+  border-radius: .35rem .35rem .35rem 0;
+}
+
+@media (min-width: 701px) and (max-width: 1000px) {
+  .contact-idea-two-action-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-idea-two-action[href^="mailto:"] {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .audience-hero .hero-grid {
+    row-gap: 0;
+  }
+
+  .audience-hero .hero-copy {
+    display: contents;
+  }
+
+  .audience-hero .portrait {
+    margin-block: 24px 0;
+  }
+
+  .audience-hero .hero-fit-note,
+  .audience-hero .hero-experience,
+  .audience-hero .hero-location {
+    order: 1;
+  }
+}
+
+@media (max-width: 1000px) {
+  .contact-idea-two-grid > section {
+    padding-block: 24px;
+  }
+
+  .contact-idea-two-intro .contact-idea-two-signature {
+    margin-block-start: 12px;
+  }
+
+  .contact-idea-two-action {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 12px;
+    justify-items: start;
+    text-align: start;
+    padding: 12px;
+  }
+
+  .contact-idea-two-action .contact-idea-two-icon {
+    grid-row: span 3;
+    align-self: center;
+    width: 42px;
+    height: 42px;
+  }
+
+  .contact-idea-two-action b {
+    max-inline-size: 100%;
+  }
+}
