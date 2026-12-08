@@ -1,3 +1,13 @@
+/* Let desktop navigation reflow when browser text is enlarged. */
+@media not all and (max-width: 1050px) {
+  .main-nav {
+    min-inline-size: 0;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+}
+
 /* Shared layout for narrow and short viewports, including landscape phones. */
 @media (max-width: 1050px) {
   .header-inner {
@@ -164,8 +174,13 @@
   font-size: .875rem;
 }
 
+.site-footer-messages-only .footer-lower-row {
+  flex-wrap: wrap;
+}
+
 .site-footer-messages-only .footer-bottom > span.footer-legal {
   font-size: .8125rem;
+  white-space: normal;
 }
 
 .site-footer-messages-only .footer-bottom .footer-legal a {
@@ -216,5 +231,11 @@
 .professionals-hero h1,
 .academia-hero h1,
 .belief-copy-minimal h1.hero-display-statement {
+  text-wrap: balance;
+}
+
+.about-section-title,
+.professional-story-title {
+  white-space: normal;
   text-wrap: balance;
 }
