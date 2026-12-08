@@ -239,3 +239,8 @@
   white-space: normal;
   text-wrap: balance;
 }
+
+/* Keep the skip-link target below the sticky site header. */
+main#main {
+  scroll-margin-block-start: 6rem;
+}
