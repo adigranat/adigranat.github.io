@@ -62,6 +62,11 @@
   grid-template-columns: minmax(0, 1.07fr) minmax(0, .93fr);
 }
 
+.audience-hero h1 {
+  font-size: clamp(3rem, 6.5vw, 5.5rem);
+  line-height: 1.08;
+}
+
 .audience-hero .hero-fit-note {
   margin-block-start: 20px;
 }
@@ -71,11 +76,6 @@
     grid-template-columns: minmax(0, 1.58fr) minmax(0, 1fr);
     gap: clamp(24px, 4vw, 48px);
     align-items: start;
-  }
-
-  .audience-hero h1 {
-    font-size: clamp(3rem, 6.5vw, 4.5rem);
-    line-height: 1.08;
   }
 
   .audience-hero .portrait img {
@@ -102,7 +102,7 @@
   }
 
   .audience-hero h1 {
-    font-size: clamp(2.3rem, 9vw, 3.4rem);
+    font-size: clamp(2.3rem, 6.5vw, 3rem);
     line-height: 1.15;
     margin-block-end: 14px;
   }
@@ -142,4 +142,79 @@
     padding: 8px 10px;
     text-align: center;
   }
+}
+
+/* Typography shared by the home page and the internal pages. */
+.audience-hero .hero-profile p:first-child {
+  font-size: 1.0625rem;
+}
+
+.seo-topic-card span {
+  font-size: .9375rem;
+}
+
+:where(.prose, .topic-copy, .legal-card) p a {
+  text-decoration-line: underline;
+  text-underline-offset: .18em;
+}
+
+.site-footer-messages-only .footer-topic-links a,
+.site-footer-messages-only .footer-bottom .footer-legal a,
+.contact-privacy-note {
+  font-size: .875rem;
+}
+
+.site-footer-messages-only .footer-bottom > span.footer-legal {
+  font-size: .8125rem;
+}
+
+.site-footer-messages-only .footer-bottom .footer-legal a {
+  white-space: nowrap;
+}
+
+@media (min-width: 641px) {
+  .page-hero.topic-hero h1:not(.semantic-page-title),
+  .professionals-hero h1,
+  .belief-copy-minimal h1.hero-display-statement {
+    --type-page-title: clamp(3rem, 5vw, 4rem);
+  }
+}
+
+@media (max-width: 640px) {
+  .section .seo-topic-card h3 {
+    font-size: 1.375rem;
+  }
+
+  .site-footer-messages-only .footer-message-box span {
+    font-size: .9375rem;
+  }
+
+  .site-footer-messages-only .footer-topic-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .site-footer-messages-only .footer-legal-separator {
+    display: none;
+  }
+
+  .site-footer-messages-only #year + .footer-legal-separator {
+    display: block;
+    height: 0;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  .site-footer-messages-only .footer-bottom .footer-legal a {
+    margin-inline-end: .75rem;
+  }
+}
+
+/* Allow long Hebrew headings to break into balanced lines. */
+.page-hero h1:not(.semantic-page-title),
+.professionals-hero h1,
+.academia-hero h1,
+.belief-copy-minimal h1.hero-display-statement {
+  text-wrap: balance;
 }
